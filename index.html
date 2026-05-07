@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SackSoc — Blog de Blue Team, Segurança da Informação e CTF. Defesa digital por Isaac, 17 anos."/>
+  <meta name="author"      content="SackSoc (Isaac)"/>
+  <meta name="keywords"    content="blue team, segurança da informação, CTF, hacking, defesa, SIEM, firewall, SOC"/>
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="SackSoc | Blue Team Blog"/>
+  <meta property="og:description" content="Segurança da informação, Blue Team e CTF por SackSoc."/>
+  <meta property="og:type"        content="website"/>
+
+  <title>SackSoc // BLUE_TEAM::BLOG</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Reveal animation (inline, tiny) -->
+  <style>
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s, transform 0.5s; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body>
+
+<!-- ── MATRIX RAIN ────────────────────────────────── -->
+<canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+<!-- ══════════════════════════════════════════════════
+     SITE WRAPPER
+══════════════════════════════════════════════════ -->
+<div class="site-wrapper">
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="badge-live">SISTEMA ONLINE — MODO DEFESA ATIVO</div>
+
+        <h1 class="site-title glitch" data-text="SackSoc::BLOG">
+          SackSoc::BLOG
+        </h1>
+
+        <p class="site-desc">
+          <span style="color:var(--muted)">//</span>
+          Blue Team &amp; InfoSec por <span style="color:var(--cyan)">SackSoc</span>
+          <span class="cursor"></span>
+        </p>
+      </div>
+
+      <!-- Pixel Shield (CSS art) -->
+      <div class="avatar-wrap" title="SackSoc">
+        <svg width="72" height="72" viewBox="0 0 9 10" xmlns="http://www.w3.org/2000/svg"
+             style="image-rendering:pixelated;border:2px solid var(--blue-dim);box-shadow:0 0 12px var(--blue-dim);">
+          <!-- shield body -->
+          <rect x="1" y="0" width="7" height="1" fill="#0055aa"/>
+          <rect x="0" y="1" width="9" height="5" fill="#0055aa"/>
+          <rect x="1" y="6" width="7" height="1" fill="#0055aa"/>
+          <rect x="2" y="7" width="5" height="1" fill="#0055aa"/>
+          <rect x="3" y="8" width="3" height="1" fill="#0055aa"/>
+          <rect x="4" y="9" width="1" height="1" fill="#0055aa"/>
+          <!-- cross / lock icon -->
+          <rect x="4" y="2" width="1" height="3" fill="#00ccff"/>
+          <rect x="3" y="3" width="3" height="1" fill="#00ccff"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span class="ok">● FIREWALL: ATIVO</span>
+      <span class="ok">● IDS: MONITORANDO</span>
+      <span class="warn">▲ AMEAÇAS BLOQUEADAS: <span id="threat-count">0</span></span>
+      <span class="info">◆ HORA: <span id="live-clock">00:00:00</span></span>
+      <span class="ok">● SISTEMA: ONLINE</span>
+    </div>
+
+    <!-- MAIN NAV -->
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#inicio"    class="active">[INÍCIO]</a>
+      <a href="#posts"    >[POSTS]</a>
+      <a href="#sobre"    >[SOBRE]</a>
+      <a href="#skills"   >[SKILLS]</a>
+      <a href="https://github.com/SackSoc" target="_blank" rel="noopener">[GITHUB]</a>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       SEÇÃO: INÍCIO
+  ══════════════════════════════════════════════ -->
+  <section id="inicio">
+    <div class="terminal-box">
+      <div class="t-line">
+        <span class="prompt">sacksoc@blueteam:~$</span>
+        <span class="cmd"> whoami</span>
+      </div>
+      <div class="t-line">
+        <span class="out">&gt; <span class="hi">SackSoc</span> // Isaac, 17 anos</span>
+      </div>
+      <div class="t-line">
+        <span class="prompt">sacksoc@blueteam:~$</span>
+        <span class="cmd"> cat missao.txt</span>
+      </div>
+      <div class="t-line">
+        <span class="out">&gt; Apaixonado por informática e segurança da informação.</span>
+      </div>
+      <div class="t-line">
+        <span class="out">&gt; Blue Team: <span class="hi">detecção, defesa e resposta a incidentes.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SEÇÃO: POSTS
+  ══════════════════════════════════════════════ -->
+  <section id="posts">
+    <h2 class="section-title">ÚLTIMOS_POSTS</h2>
+
+    <div class="cards-grid">
+
+      <!-- FEATURED -->
+      <a href="#" class="post-card featured reveal" tabindex="0">
+        <div class="post-art" aria-hidden="true">
+          <!-- mini pixel art: radar -->
+          <svg width="90" height="90" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg"
+               style="image-rendering:pixelated;width:100%;height:100%">
+            <rect width="9" height="9" fill="#010d1f"/>
+            <!-- circles -->
+            <rect x="4" y="1" width="1" height="1" fill="#004488"/>
+            <rect x="2" y="2" width="1" height="1" fill="#004488"/>
+            <rect x="6" y="2" width="1" height="1" fill="#004488"/>
+            <rect x="1" y="4" width="1" height="1" fill="#004488"/>
+            <rect x="7" y="4" width="1" height="1" fill="#004488"/>
+            <rect x="2" y="6" width="1" height="1" fill="#004488"/>
+            <rect x="6" y="6" width="1" height="1" fill="#004488"/>
+            <rect x="4" y="7" width="1" height="1" fill="#004488"/>
+            <!-- center -->
+            <rect x="4" y="4" width="1" height="1" fill="#00ffff"/>
+            <!-- sweep line -->
+            <rect x="4" y="3" width="1" height="2" fill="#00aaff" opacity="0.7"/>
+            <rect x="5" y="4" width="2" height="1" fill="#00aaff" opacity="0.5"/>
+            <!-- blip -->
+            <rect x="6" y="3" width="1" height="1" fill="#00ff88"/>
+          </svg>
+        </div>
+        <div class="post-body">
+          <span class="post-tag blue-team">BLUE TEAM</span>
+          <h3 class="post-title">INTRODUÇÃO AO SOC: O QUE É UM CENTRO DE OPERAÇÕES DE SEGURANÇA?</h3>
+          <p class="post-excerpt">
+            Entenda como funciona um Security Operations Center, quais ferramentas são usadas
+            e como analistas de Blue Team monitoram ameaças em tempo real.
+          </p>
+          <div class="post-meta">
+            <span>01 / MAI / 2025</span>
+            <span class="read-more">LER POST ▸</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 2 -->
+      <a href="#" class="post-card reveal" tabindex="0">
+        <span class="post-tag threat">THREAT INTEL</span>
+        <h3 class="post-title">COMO ANALISAR LOGS COM SIEM — GUIA PRÁTICO</h3>
+        <p class="post-excerpt">
+          Aprenda a configurar regras no SIEM, correlacionar eventos e identificar
+          comportamentos suspeitos antes que virem incidentes.
+        </p>
+        <div class="post-meta">
+          <span>15 / ABR / 2025</span>
+          <span class="read-more">LER POST ▸</span>
+        </div>
+      </a>
+
+      <!-- CARD 3 -->
+      <a href="#" class="post-card reveal" tabindex="0">
+        <span class="post-tag ctf">CTF WRITEUP</span>
+        <h3 class="post-title">CTF WRITEUP: PICOCTF 2025 — FORENSICS TRACK</h3>
+        <p class="post-excerpt">
+          Resolução passo a passo dos desafios de forense digital do PicoCTF 2025,
+          com análise de memória, pcap e esteganografia.
+        </p>
+        <div class="post-meta">
+          <span>02 / ABR / 2025</span>
+          <span class="read-more">LER POST ▸</span>
+        </div>
+      </a>
+
+      <!-- CARD 4 -->
+      <a href="#" class="post-card reveal" tabindex="0">
+        <span class="post-tag tool">FERRAMENTA</span>
+        <h3 class="post-title">WIRESHARK PARA BLUE TEAM: FILTROS ESSENCIAIS</h3>
+        <p class="post-excerpt">
+          Filtros BPF e display filters que todo analista de rede precisa saber
+          para identificar tráfego malicioso rapidamente.
+        </p>
+        <div class="post-meta">
+          <span>20 / MAR / 2025</span>
+          <span class="read-more">LER POST ▸</span>
+        </div>
+      </a>
+
+      <!-- CARD 5 -->
+      <a href="#" class="post-card reveal" tabindex="0">
+        <span class="post-tag network">REDES</span>
+        <h3 class="post-title">SEGMENTAÇÃO DE REDE: POR QUE E COMO IMPLEMENTAR</h3>
+        <p class="post-excerpt">
+          VLANs, DMZ e micro-segmentação: estratégias para reduzir a superfície
+          de ataque e conter movimentação lateral de intrusos.
+        </p>
+        <div class="post-meta">
+          <span>10 / MAR / 2025</span>
+          <span class="read-more">LER POST ▸</span>
+        </div>
+      </a>
+
+      <!-- CARD 6 -->
+      <a href="#" class="post-card reveal" tabindex="0">
+        <span class="post-tag blue-team">BLUE TEAM</span>
+        <h3 class="post-title">HARDENING DE LINUX: CHECKLIST PARA SERVIDORES</h3>
+        <p class="post-excerpt">
+          Do SSH ao auditd: um checklist prático de endurecimento de sistemas Linux
+          para ambientes de produção e CTF.
+        </p>
+        <div class="post-meta">
+          <span>01 / MAR / 2025</span>
+          <span class="read-more">LER POST ▸</span>
+        </div>
+      </a>
+
+    </div><!-- /cards-grid -->
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SEÇÃO: SOBRE
+  ══════════════════════════════════════════════ -->
+  <section id="sobre">
+    <h2 class="section-title">SOBRE_MIM</h2>
+
+    <div class="about-grid">
+
+      <div class="about-card reveal">
+        <h3>// IDENTIFICAÇÃO</h3>
+        <ul class="info-list">
+          <li><strong>Handle:</strong> SackSoc</li>
+          <li><strong>Nome:</strong>   Isaac</li>
+          <li><strong>Idade:</strong>  17 anos</li>
+          <li><strong>País:</strong>   Brasil 🇧🇷</li>
+          <li><strong>Foco:</strong>   Blue Team / Defesa</li>
+          <li><strong>Status:</strong> <span style="color:var(--green)">● Aprendendo sempre</span></li>
+        </ul>
+      </div>
+
+      <div class="about-card reveal">
+        <h3>// INTERESSES</h3>
+        <ul class="info-list">
+          <li>Segurança da Informação</li>
+          <li>Blue Team &amp; SOC</li>
+          <li>Análise de Logs / SIEM</li>
+          <li>CTF (Capture The Flag)</li>
+          <li>Redes e Protocolos</li>
+          <li>Forense Digital</li>
+          <li>Linux &amp; Automação</li>
+        </ul>
+      </div>
+
+    </div><!-- /about-grid -->
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SEÇÃO: SKILLS
+  ══════════════════════════════════════════════ -->
+  <section id="skills">
+    <h2 class="section-title">SKILLS_MATRIX</h2>
+
+    <div class="about-grid">
+
+      <div class="about-card reveal">
+        <h3>// TÉCNICAS</h3>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">ANÁLISE DE LOGS <span>72%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:72%;--delay:0.2s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">REDES / TCP-IP <span>65%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:65%;--delay:0.35s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">LINUX <span>70%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:70%;--delay:0.5s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">WIRESHARK / TCPDUMP <span>60%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:60%;--delay:0.65s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">CTF / FORENSICS <span>55%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:55%;--delay:0.8s"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card reveal">
+        <h3>// FERRAMENTAS</h3>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">PYTHON / SCRIPTING <span>68%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:68%;--delay:0.2s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">NMAP / RECON <span>62%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:62%;--delay:0.35s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">GIT / GITHUB <span>75%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:75%;--delay:0.5s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">BASH / SHELL <span>70%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:70%;--delay:0.65s"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-wrap">
+          <div class="skill-label">HTML / CSS / JS <span>80%</span></div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width:80%;--delay:0.8s"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /about-grid -->
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer>
+    <div class="footer-brand">
+      <span class="ping-dot"></span> SackSoc::BLUETEAM
+    </div>
+
+    <div class="footer-meta">
+      <a href="https://github.com/SackSoc" target="_blank" rel="noopener">[GITHUB]</a>
+      &nbsp;|&nbsp;
+      <a href="mailto:sacksoc@proton.me">[CONTATO]</a>
+      <br/>
+      <span style="color:var(--muted)">Feito com ♥ e muito café ☕</span>
+    </div>
+
+    <div class="footer-credits">
+      <!--
+        ════════════════════════════════════════════════════════
+        CRÉDITOS / CREDITS
+        ════════════════════════════════════════════════════════
+        Site desenvolvido por: SackSoc (Isaac)
+        Desenvolvido com assistência de: Claude (Anthropic)
+          → https://claude.ai
+
+        Fontes / Fonts:
+          · Press Start 2P  — Google Fonts (OFL)
+            https://fonts.google.com/specimen/Press+Start+2P
+          · Share Tech Mono — Google Fonts (OFL)
+            https://fonts.google.com/specimen/Share+Tech+Mono
+
+        Efeito Matrix Rain: implementação original JS do autor
+        Pixel Shield Art  : SVG desenhado à mão
+
+        Hospedagem / Hosting: GitHub Pages
+          → https://pages.github.com
+
+        Licença / License: MIT — use, modifique e compartilhe!
+        ════════════════════════════════════════════════════════
+      -->
+      © 2025 <a href="https://github.com/SackSoc">SackSoc (Isaac)</a> — MIT License
+      &nbsp;|&nbsp;
+      Fontes: <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts (OFL)</a>
+      &nbsp;|&nbsp;
+      Hospedado no <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>
+      &nbsp;|&nbsp;
+      Dev assist: <a href="https://claude.ai" target="_blank" rel="noopener">Claude (Anthropic)</a>
+    </div>
+  </footer>
+
+</div><!-- /site-wrapper -->
+
+<!-- ── SCRIPTS ─────────────────────────────────── -->
+<script src="main.js"></script>
+
+</body>
+</html>
